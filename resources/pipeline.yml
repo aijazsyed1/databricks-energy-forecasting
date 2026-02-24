@@ -1,0 +1,20 @@
+﻿resources:
+  pipelines:
+    energy_dlt_pipeline:
+      name: "[${bundle.target}] Energy Demand DLT Pipeline"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      channel: PREVIEW
+      development: true
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../pipelines/01_bronze_ingestion.py
+        - notebook:
+            path: ../pipelines/02_silver_cleaning.py
+        - notebook:
+            path: ../pipelines/03_silver_features.py
+        - notebook:
+            path: ../pipelines/04_gold_aggregation.py
+      configuration:
+        source_path: ${var.source_path}

@@ -1,0 +1,20 @@
+﻿bundle:
+  name: energy-demand-forecast
+
+variables:
+  catalog:
+    default: energy_catalog
+  schema:
+    default: forecasting
+  source_path:
+    default: /Volumes/energy_catalog/forecasting/raw/opsd/
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-78a2ffd3-33c2.cloud.databricks.com
+
+include:
+  - resources/*.yml

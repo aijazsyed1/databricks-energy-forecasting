@@ -1,0 +1,9 @@
+﻿# Local artifacts
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Databricks and bundle artifacts
+.databricks/
+.bundle/

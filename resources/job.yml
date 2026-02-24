@@ -1,0 +1,26 @@
+﻿resources:
+  jobs:
+    energy_forecast_job:
+      name: "[${bundle.target}] Energy Forecast Workflow"
+      tasks:
+        - task_key: run_dlt_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.energy_dlt_pipeline.id}
+
+        - task_key: train_baseline_model
+          depends_on:
+            - task_key: run_dlt_pipeline
+          notebook_task:
+            notebook_path: ../ml/01_train_lgbm.py
+
+        - task_key: register_model
+          depends_on:
+            - task_key: train_baseline_model
+          notebook_task:
+            notebook_path: ../ml/02_register_model.py
+
+        - task_key: batch_inference
+          depends_on:
+            - task_key: register_model
+          notebook_task:
+            notebook_path: ../ml/03_batch_inference.py
